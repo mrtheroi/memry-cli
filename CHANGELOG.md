@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   skill that guides you through installing the CLI and running `memry setup`.
 - `server.json` to list memry in the official MCP Registry as `io.github.mrtheroi/memry`.
 
+### Fixed
+
+- The winget manifest now links to the privacy policy, as the winget repository requires.
+
 ## [1.2.0] - 2026-10-15
 
 ### Added

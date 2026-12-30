@@ -109,26 +109,29 @@ you trust: the credentials then travel in clear text. The same rule applies to `
 
 ### Windows
 
-Install with [WinGet](https://learn.microsoft.com/windows/package-manager/), then run setup in a
-new terminal so the `memry` command is on your `PATH`:
+Install from a [release](https://github.com/mrtheroi/memry-cli/releases):
 
-```powershell
-winget install Memry.Memry
-memry setup
-```
+1. Download `memry_<version>_windows_<arch>.zip` (`amd64` for most PCs, `arm64` for Windows on ARM).
+   To check it, compare the output of `Get-FileHash <file>` with `checksums.txt` (signed with
+   cosign, see the cosign command in the [release process](CONTRIBUTING.md#release-process)).
+2. Extract `memry.exe` to a folder of your own, for example `%LOCALAPPDATA%\Programs\memry`.
+3. Add that folder to your `PATH`: open "Edit environment variables for your account" from the Start
+   menu, select `Path`, then **Edit** and **New**.
+4. In a new terminal, run:
 
-Other ways to install it:
+   ```powershell
+   memry setup
+   ```
 
-- With Go: `go install github.com/mrtheroi/memry-cli/cmd/memry@latest`. The binary lands in
-  `%GOPATH%\bin` (`go env GOPATH`), which must be on your `PATH`.
-- From a [release](https://github.com/mrtheroi/memry-cli/releases): download
-  `memry_<version>_windows_<arch>.zip` (`amd64` or `arm64`), check it against `checksums.txt`
-  (signed with cosign, see the cosign command in the [release process](CONTRIBUTING.md#release-process)), and put
-  `memry.exe` from it on your `PATH`.
+Or, with Go: `go install github.com/mrtheroi/memry-cli/cmd/memry@latest`. The binary lands in
+`%GOPATH%\bin` (`go env GOPATH`), which must be on your `PATH`.
 
-Update with `winget upgrade Memry.Memry`. To uninstall, run `memry uninstall`, then
-`winget uninstall memry`; for a manual install, `memry uninstall` prints the path of the
-`memry.exe` to delete.
+**WinGet is coming soon.** The `Memry.Memry` package is waiting for approval in the
+[WinGet repository](https://github.com/microsoft/winget-pkgs/pull/522337), so
+`winget install Memry.Memry` does not work yet.
+
+To update, replace `memry.exe` with the one from a newer release, or run the same `go install` again.
+To uninstall, run `memry uninstall`; it prints the path of the `memry.exe` to delete.
 
 What differs from macOS and Linux:
 
@@ -139,8 +142,8 @@ What differs from macOS and Linux:
 - **Claude Code.** Setup registers memry as a local `memry mcp` server
   (`claude mcp add --transport stdio --scope user memry -- <memry.exe> mcp`) and adds the same
   SessionStart hook. Both `claude.exe` and `claude.cmd` are supported.
-- **The hook runs `memry`** by its name, so `memry` must be on your `PATH`. WinGet guarantees it;
-  with `go install`, add `%GOPATH%\bin` to your `PATH`. Claude Code hands its own `PATH` to the
+- **The hook runs `memry`** by its name, so `memry` must be on your `PATH`: the folder you
+  extracted it to or, with `go install`, `%GOPATH%\bin`. Claude Code hands its own `PATH` to the
   hook, so after installing, **restart the terminal or editor (VS Code, JetBrains) you start
   Claude Code from**; a window opened before the install does not see `memry`, and the hook
   then loads no context without any error. If you run Claude Code with CMD instead of
@@ -283,8 +286,8 @@ memry can see". If you use mTLS, Claude Code may also present its client certifi
 brew upgrade memry
 ```
 
-On Windows, run `winget upgrade Memry.Memry`. Without a package manager, run the same `go install`
-again, or replace the binary with the one from a newer release. Your login and agent configuration
+On Windows, or without a package manager, replace the binary with the one from a newer release, or
+run the same `go install` again. Your login and agent configuration
 keep working after an upgrade.
 
 ## Uninstall
@@ -296,8 +299,8 @@ brew uninstall memry
 
 `memry uninstall` asks for confirmation, then removes memry from your agents and deletes your
 local login. Use `memry uninstall --force` to skip the confirmation. Without Homebrew, delete the
-`memry` binary instead of running `brew uninstall`. On Windows, run `winget uninstall memry`
-instead (`memry uninstall` prints the hint that fits your install).
+`memry` binary instead of running `brew uninstall`. On Windows, delete `memry.exe`
+(`memry uninstall` prints its path).
 
 ### Delete your account
 

@@ -71,6 +71,8 @@ winget:
     publisher_url: https://github.com/mrtheroi
     publisher_support_url: https://github.com/mrtheroi/memry-cli/issues
     license_url: https://github.com/mrtheroi/memry-cli/blob/main/LICENSE
+    # Required by winget policy 1.5.1, because memry stores personal information.
+    privacy_url: https://github.com/mrtheroi/memry-cli/blob/main/PRIVACY.md
     release_notes_url: https://github.com/mrtheroi/memry-cli/releases/tag/{{ .Tag }}
     release_notes: "{{ .Changelog }}"
     # Release candidates (v1.1.0-rc.1) never reach winget.
